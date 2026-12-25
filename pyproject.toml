@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sheetcut"
+version = "0.1.0"
+description = "Cut tifxyz meshes where they jump to another papyrus sheet"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Will Taubenheim" }]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "tifffile>=2023.1", "imagecodecs", "pillow>=10.1"]
+
+[project.optional-dependencies]
+ct = ["zarr>=3"]
+test = ["pytest"]
+
+[project.scripts]
+sheetcut = "sheetcut.cli:main"
+
+[tool.setuptools]
+packages = ["sheetcut"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
